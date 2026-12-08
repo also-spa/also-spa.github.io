@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你的身體，想怎麼放鬆？｜ALSO SPA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#f6efe2,#e4e6d8 76%);color:#29382c;font:16px/1.65 system-ui,sans-serif;padding:24px}main{width:min(100%,565px);padding:clamp(22px,6vw,46px);background:#fffdf6;border:1px solid #deded2;border-radius:24px;box-shadow:0 18px 65px #29382c16}.brand{font:600 14px Georgia,serif;letter-spacing:.28em;color:#526347;padding-bottom:22px}h1,h2{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.35;margin:12px 0 14px}h1{font-size:clamp(27px,7vw,39px)}h2{font-size:23px}p{margin:0 0 18px}.muted{color:#586451;font-size:14px}button,a.action{font:inherit;display:block;width:100%;padding:12px 16px;border-radius:12px;border:1px solid #cdd4c7;background:#f8f8ef;color:#29382c;text-align:left;cursor:pointer;margin:9px 0;text-decoration:none}button:hover,button:focus-visible{background:#e8eddf}button.primary,a.action{background:#355541;color:white;text-align:center;border-color:#355541}.link{border:none;background:transparent;text-align:center;text-decoration:underline}.bar{height:4px;background:#e3e7db;border-radius:30px;overflow:hidden}.fill{height:100%;background:#698263}.offer{padding:15px;border-radius:12px;background:#eef2e6;margin:16px 0}.offer p{margin:4px 0 0}.status{min-height:1.5em;margin:0}
+</style><main><div class="brand">ALSO SPA</div><div id="screen"></div></main>
+<script>
+const quiz=[
+ ["忙完一天，回到家關上門的那一刻，你最想做什麼？",["轉轉脖子、伸伸肩背","先坐下來，把腿伸直","關掉通知，安靜待一會兒","洗個暖水澡，讓自己暖起來"]],
+ ["今天哪個場景最像你？",["盯螢幕一久，肩膀就不自覺抬起來","站著或走動了好一陣子，腳想休息","手邊的事做完了，腦子還在排明天","在冷氣房待了很久，一直想找件外套"]],
+ ["如果有一小時留給自己，你會選哪種畫面？",["讓人慢慢照顧肩背，手終於能放下來","躺平休息，特別想讓腿放鬆一下","聞一點植物香氣，暫時不用回應誰","待在暖暖的空間，慢慢把步調放下來"]],
+ ["如果今天只能優先照顧一件事，你最想照顧什麼？",["肩頸和背部","腿部和腳","安靜休息的時間","身體想要的暖意"]]
+];
+const results=[
+ ["肩背想鬆一鬆","你選擇了偏向肩頸和背部的放鬆方式。下次安排芳療時，可以先告訴芳療師最想照顧的部位，以及你喜歡的力道。","肩背放鬆","全身芳療｜課前先聊肩背與力道偏好"],
+ ["雙腿想歇一下","你更想給雙腿一段休息的時間。可以在課前說說平常站立或走動的情況，和芳療師一起討論想加強的部位。","雙腿休息","全身芳療｜課前先聊腿部照顧重點"],
+ ["想留一點安靜","你現在想要的是一段安靜的休息時間。可以先跟芳療師說你偏好的香氣，以及過程中想安靜休息的需求。","安靜休息","森林系列｜詢問植物香氣與體驗內容"],
+ ["想暖暖地放鬆","你比較喜歡溫暖、慢一點的休息方式。想體驗暖感，可以先向我們了解晶盤浴的流程和預約方式。","暖感放鬆","晶盤浴｜詢問暖感體驗與適合的安排"]
+];
+const screen=document.querySelector('#screen'), answers=[];
+const line='https://line.me/R/ti/p/%40alsospa';
+function show(html){screen.innerHTML=html;const heading=screen.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true})}
+function start(){answers.length=0;show('<h1>你的身體，想怎麼放鬆？</h1><p>想像你剛忙完一天。從四個生活情境，找出此刻最想留給自己的休息方式。</p><button class="primary" id="start">開始測驗</button><p class="muted">約 1 分鐘 · 不需填寫個人資料</p>');document.querySelector('#start').onclick=next}
+function next(){const step=answers.length;if(step===quiz.length){finish();return}const [question,options]=quiz[step];show('<p class="muted">第 '+(step+1)+' 題，共 4 題</p><div class="bar"><div class="fill" style="width:'+((step+1)*25)+'%"></div></div><h1>'+question+'</h1>'+options.map((v,i)=>'<button data-answer="'+i+'">'+v+'</button>').join('')+(step?'<button class="link" id="back">上一題</button>':''));
+screen.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{answers.push(Number(b.dataset.answer));next()});const back=document.querySelector('#back');if(back)back.onclick=()=>{answers.pop();next()}}
+function finish(){const count=[0,0,0,0];answers.forEach(i=>count[i]++);const max=Math.max(...count);const pick=[...answers].reverse().find(i=>count[i]===max);const [title,desc,key,ritual]=results[pick];const message='我做了 ALSO SPA 放鬆測驗，結果是「'+key+'」，想了解適合我的療程。';show('<p class="muted">你的放鬆提案</p><h1>'+title+'</h1><p>'+desc+'</p><div class="offer"><strong>'+ritual+'</strong><p>首次來店也可詢問全身芳療 60 分鐘 NT$1,499 新客體驗。</p></div><p class="muted">加好友後，傳送「'+key+'」，我們會依你的偏好協助安排。</p><a class="action" href="'+line+'" target="_blank" rel="noopener">加入 ALSO SPA 官方 LINE</a><button class="link" id="copy">複製諮詢訊息</button><p id="status" class="muted status" role="status"></p><button class="link" id="restart">再測一次</button><p class="muted">結果反映當下的放鬆偏好，供服務諮詢參考。</p>');document.querySelector('#restart').onclick=start;document.querySelector('#copy').onclick=async()=>{const status=document.querySelector('#status');try{await navigator.clipboard.writeText(message);status.textContent='已複製，請到官方 LINE 貼上。'}catch{status.textContent=message}}}
+start();
+</script></html>
