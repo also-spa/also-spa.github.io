@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://also-spa.github.io/</loc></url>
-<url><loc>https://also-spa.github.io/body-spa.html</loc></url>
-<url><loc>https://also-spa.github.io/facial-care.html</loc></url>
-<url><loc>https://also-spa.github.io/forest-spa.html</loc></url>
-<url><loc>https://also-spa.github.io/location.html</loc></url>
-<url><loc>https://also-spa.github.io/journal.html</loc></url>
-<url><loc>https://also-spa.github.io/faq.html</loc></url>
-<url><loc>https://also-spa.github.io/taichung-spa-guide.html</loc></url>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://also-spa.github.io/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/also-photo-03.jpg</image:loc></image:image><image:image><image:loc>https://also-spa.github.io/also-photo-04.jpg</image:loc></image:image><image:image><image:loc>https://also-spa.github.io/also-photo-05.jpg</image:loc></image:image><image:image><image:loc>https://also-spa.github.io/forest.jpg</image:loc></image:image><image:image><image:loc>https://also-spa.github.io/ritual.jpg</image:loc></image:image><image:image><image:loc>https://also-spa.github.io/skin.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/body-spa.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/forest.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/facial-care.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/skin.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/forest-spa.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/ritual.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/location.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/forest.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/journal.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/ritual.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/faq.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/skin.jpg</image:loc></image:image></url>
+<url><loc>https://also-spa.github.io/taichung-spa-guide.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://also-spa.github.io/forest.jpg</image:loc></image:image></url>
 </urlset>
