@@ -1,5 +1,5 @@
 (()=>{
- const id="";
+ const id="G-Q8S81C1Q81";
  if(!/^G-[A-Z0-9]{6,18}$/.test(id)||location.origin!=='https://also-spa.github.io'||window.alsoStats)return;
  window.alsoStats=true;
  const key='also-analytics-v1';
