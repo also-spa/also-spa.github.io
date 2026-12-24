@@ -9,3 +9,11 @@
 - [常見問題](https://also-spa.github.io/#faq)
 - [門市交通](https://also-spa.github.io/#visit)
 - [預約](https://also-spa.github.io/#booking)
+
+## 分類與門市
+- [身體芳療](https://also-spa.github.io/body-spa.html)
+- [臉部護理](https://also-spa.github.io/facial-care.html)
+- [森林系列](https://also-spa.github.io/forest-spa.html)
+- [門市交通](https://also-spa.github.io/location.html)
+- [芳療手札](https://also-spa.github.io/journal.html)
+- [初訪問答](https://also-spa.github.io/faq.html)
