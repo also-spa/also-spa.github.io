@@ -272,7 +272,71 @@ header nav a.line-link:active,header a.header-cta:active{transform:translateY(2p
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 0 #B9976B,0 6px 12px rgba(122,92,62,.18)!important}
  header nav a.line-link{display:none!important}
 }
-</style></head><body><main><div class="brand">ALSO SPA</div><div class="sub">FOREST BEAUTY · SKIN RITUAL</div><section class="card" id="screen" aria-live="polite"></section><div class="foot">讓肌膚回到舒服的節奏 · ALSO SPA 台中</div></main>
+</style><style id="also-luxury-buttons">
+/* 時尚精品按鈕：細線、寬字距、克制留白，移除立體厚度與彈跳 */
+.button,button.button,.booking-add,.monthly-poster-button,header nav a.line-link,header a.header-cta,header .mobile-line,.floating a,.floating button,.chips button,.chips a,.filters button,.filter-row button,.filter button{
+ border-radius:2px!important;box-shadow:none!important;text-shadow:none!important;
+ letter-spacing:.22em!important;font-weight:500!important;font-size:.86rem!important;
+ padding:15px 30px 15px calc(30px + .22em)!important;min-height:48px!important;
+ transition:background-color .45s ease,color .45s ease,border-color .45s ease!important;
+ transform:none!important;white-space:nowrap}
+.button:not(.outline),.booking-add,header nav a.line-link,header a.header-cta,header .mobile-line{
+ background:#4A3828!important;color:#FAF5EC!important;border:1px solid #4A3828!important}
+.button:not(.outline):hover,.booking-add:hover,header nav a.line-link:hover,header a.header-cta:hover,header .mobile-line:hover{
+ background:#6B5543!important;border-color:#6B5543!important;color:#FFFDF9!important;transform:none!important;box-shadow:none!important}
+.button.outline,.button.cream,.chips button,.chips a,.filters button,.filter-row button,.filter button{
+ background:transparent!important;color:#4A3828!important;border:1px solid #B9976B!important}
+.button.outline:hover,.button.cream:hover,.chips button:hover,.filters button:hover,.filter-row button:hover{
+ background:#4A3828!important;color:#FAF5EC!important;border-color:#4A3828!important;transform:none!important;box-shadow:none!important}
+.chips button,.chips a,.filters button,.filter-row button,.filter button{padding:12px 22px 12px calc(22px + .22em)!important;min-height:44px!important;font-size:.82rem!important}
+.chips .active,.filters .active,.filter-row .active,.filter.active,button.active[aria-pressed="true"]{
+ background:#4A3828!important;color:#FAF5EC!important;border-color:#4A3828!important;box-shadow:inset 0 -2px 0 #C6A87F!important}
+.button:active,.booking-add:active,header nav a.line-link:active,header a.header-cta:active{transform:none!important;box-shadow:none!important;background:#3A2C20!important}
+.floating a,.floating button{background:#4A3828!important;color:#FAF5EC!important;border:1px solid #C6A87F!important}
+.text-link{letter-spacing:.14em!important;border-bottom:1px solid #C6A87F!important;padding-bottom:3px!important}
+@media(max-width:768px){
+ .button,button.button,.booking-add{padding:14px 22px 14px calc(22px + .18em)!important;letter-spacing:.18em!important;font-size:.84rem!important;min-height:46px!important}
+ header .mobile-line,header a.header-cta{padding:11px 16px 11px calc(16px + .18em)!important;min-height:42px!important;font-size:.8rem!important}
+}
+</style><style id="also-line-buttons">
+/* ALSO SPA line buttons: outline -> solid on hover/active/selected */
+:root{--also-line:#5a4636;--also-gold:#c6a87f;--also-cream:#fcf8f1;--also-solid:#5a4636}
+.button,.button.outline,.button.cream,.button.booking-add,.line-link,.line-btn,.header-cta,.cta a,.cta button,.filters button,.filter-row button,.chips button,button.filter,[data-need],[data-category],.guest-addon-option,.monthly-poster-button,input[type=submit],button[type=submit],.feedback-submit,.score-option,.rating-option,label.score-option{
+ background:transparent!important;background-image:none!important;color:var(--also-line)!important;
+ border:1px solid var(--also-gold)!important;border-radius:2px!important;box-shadow:none!important;
+ letter-spacing:.22em!important;font-weight:500!important;text-decoration:none!important;
+ transition:background-color .3s ease,color .3s ease,border-color .3s ease!important;
+ min-height:44px;white-space:nowrap}
+.button:not(.outline),.line-link,.line-btn,.header-cta,input[type=submit],button[type=submit],.feedback-submit{border-color:var(--also-line)!important}
+.button:hover,.button:active,.button:focus-visible,.button.outline:hover,.button.cream:hover,.line-link:hover,.line-link:active,.line-btn:hover,.line-btn:active,.header-cta:hover,.cta a:hover,.cta button:hover,.filters button:hover,.filter-row button:hover,.chips button:hover,button.filter:hover,[data-need]:hover,[data-category]:hover,.guest-addon-option:hover,input[type=submit]:hover,button[type=submit]:hover,.feedback-submit:hover,.score-option:hover,.rating-option:hover,
+.button.active,.button.selected,.button[aria-pressed="true"],.filters button.active,.filters button.selected,.filters button[aria-pressed="true"],.chips button.active,.chips button.selected,[data-need].active,[data-category].active,button.filter.active,.score-option.active,.score-option.selected,.rating-option.active,.rating-option.selected,.guest-addon-option:has(input:checked){
+ background:var(--also-solid)!important;background-image:none!important;color:var(--also-cream)!important;border-color:var(--also-solid)!important;box-shadow:none!important;transform:none!important}
+/* floating reservation: translucent cream + line, solid on press */
+#booking-bar,.booking-bar,.floating-booking,[class*="floating"] .button{background:rgba(252,248,241,.92)!important;border:1px solid var(--also-line)!important;color:var(--also-line)!important;box-shadow:none!important}
+#booking-bar:active,.booking-bar:active{background:var(--also-solid)!important;color:var(--also-cream)!important}
+@media(max-width:768px){.button,.line-link,.line-btn{min-height:44px}}
+</style><style id="also-line-buttons-2">
+.scale button,.scale label,.submit,.floating,.floating button,.floating a{background:transparent!important;background-image:none!important;color:#5a4636!important;border:1px solid #c6a87f!important;border-radius:2px!important;box-shadow:none!important;letter-spacing:.22em!important;transition:background-color .3s ease,color .3s ease,border-color .3s ease!important;min-height:44px}
+.submit,.floating{border-color:#5a4636!important}
+.floating{background:rgba(252,248,241,.94)!important}
+.scale button:hover,.scale button:active,.scale button.active,.scale button.selected,.scale label:hover,.scale label.active,.scale label:has(input:checked),.submit:hover,.submit:active,.floating:hover,.floating:active,.floating button:hover,.floating a:hover{background:#5a4636!important;color:#fcf8f1!important;border-color:#5a4636!important;box-shadow:none!important;transform:none!important}
+.floating:hover *,.floating:active *{color:#fcf8f1!important}
+</style><style id="also-footer-uniform">
+/* footer uniform: dark cocoa bg, all text milk-white (fix muted/green inheritance) */
+footer,footer.site-footer{background:linear-gradient(180deg,#6b5543,#5a4636)!important;color:#fcf8f1!important;max-width:none!important;border-top:1px solid #c6a87f!important}
+footer *,footer.site-footer *{color:#fcf8f1!important;-webkit-text-fill-color:#fcf8f1!important}
+footer .footer-address span,footer .footer-address address,footer .footer-bottom>span,footer small{color:#e8dcc8!important;-webkit-text-fill-color:#e8dcc8!important}
+footer a{text-decoration-color:rgba(198,168,127,.7)}
+footer a:hover,footer a:focus-visible{color:#fcf8f1!important;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c6a87f}
+footer .footer-social{background:transparent!important;border:1px solid #c6a87f!important;border-radius:2px!important;box-shadow:none!important;transition:background .3s ease,color .3s ease}
+footer .footer-social .social-label{color:#fcf8f1!important;-webkit-text-fill-color:#fcf8f1!important;letter-spacing:.22em}
+footer .footer-social:hover,footer .footer-social:active,footer .footer-social:focus-visible{background:#fcf8f1!important}
+footer .footer-social:hover *,footer .footer-social:active *,footer .footer-social:focus-visible *{color:#5a4636!important;-webkit-text-fill-color:#5a4636!important}
+footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
+/* other dark blocks: visit section children inherit light */
+#visit,#visit *{color:#fcf8f1!important;-webkit-text-fill-color:#fcf8f1!important}
+#visit a{text-decoration-color:#c6a87f}
+</style><meta property="og:image" content="https://also-spa.github.io/also-share.png?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ALSO SPA 台中西區｜植物芳療與肌膚管理"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://also-spa.github.io/also-share.png?v=4"></head><body><main><div class="brand">ALSO SPA</div><div class="sub">FOREST BEAUTY · SKIN RITUAL</div><section class="card" id="screen" aria-live="polite"></section><div class="foot">讓肌膚回到舒服的節奏 · ALSO SPA 台中</div></main>
 <script>
 const types={
 hyd:{name:'水潤舒適型',tag:'保濕・柔嫩',desc:'你的答案顯示，近期特別在意乾燥、緊繃與妝容服貼度。',service:'4X 超導深療護理',tip:'以保濕與溫和的日常清潔為方向，先讓肌膚維持舒適。'},
