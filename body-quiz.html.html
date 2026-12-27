@@ -1,6 +1,76 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓你的身體與你對話｜ALSO SPA</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#f6efe2,#e4e6d8 76%);color:#29382c;font:16px/1.65 system-ui,sans-serif;padding:24px}main{width:min(100%,565px);padding:clamp(22px,6vw,46px);background:#fffdf6;border:1px solid #deded2;border-radius:24px;box-shadow:0 18px 65px #29382c16}.brand{font:600 14px Georgia,serif;letter-spacing:.28em;color:#526347;padding-bottom:22px}h1,h2{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.35;margin:12px 0 14px}h1{font-size:clamp(27px,7vw,39px)}h2{font-size:23px}h1[tabindex="-1"]:focus{outline:none}p{margin:0 0 18px}.muted{color:#586451;font-size:14px}button,a.action{font:inherit;display:block;width:100%;padding:12px 16px;border-radius:12px;border:1px solid #cdd4c7;background:#f8f8ef;color:#29382c;text-align:left;cursor:pointer;margin:9px 0;text-decoration:none}button:hover,button:focus-visible{background:#e8eddf}button.primary,a.action{background:#355541;color:white;text-align:center;border-color:#355541}.link{border:none;background:transparent;text-align:center;text-decoration:underline}.bar{height:4px;background:#e3e7db;border-radius:30px;overflow:hidden}.fill{height:100%;background:#698263}.offer{padding:15px;border-radius:12px;background:#eef2e6;margin:16px 0}.offer p{margin:4px 0 0}.status{min-height:1.5em;margin:0}
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓你的身體與你對話｜ALSO SPA</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet"><style id="also-mobile-nav-fix">
+/* ALSO SPA mobile nav fix 2026-12-27 — compact bar + hamburger, no squeezed wrapping */
+html,body{overflow-x:clip;max-width:100%}
+img,video,svg{max-width:100%}
+header .nav-toggle,header .nav-burger,header .mobile-line{display:none}
+header nav a,header>a{white-space:nowrap}
+@media(max-width:900px){
+ header{gap:14px}
+ header .brand{letter-spacing:.22em!important}
+ header nav{gap:16px!important}
+ header nav a{font-size:.88rem;letter-spacing:.05em!important}
+}
+@media(max-width:768px){
+ /* index header: brand | LINE pill | burger ; links in dropdown panel */
+ header{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;padding:12px 5%!important;position:sticky}
+ header .brand{flex:1 1 auto;min-width:0;font-size:17px!important;letter-spacing:.18em!important;line-height:1.25!important;white-space:nowrap}
+ header .brand small{font-size:7px!important;letter-spacing:.3em!important;margin-top:3px!important;white-space:nowrap}
+ header .mobile-line{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;height:40px;padding:0 14px;border:1px solid #cdb28f;border-radius:999px;background:linear-gradient(180deg,#e2cbae,#d8be9e);color:#4a3828!important;font-size:.88rem;letter-spacing:.05em!important;white-space:nowrap;line-height:1}
+ header .nav-burger{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 44px;width:44px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ header .nav-burger span{display:block;width:20px;height:1.5px;background:#6b5543;transition:transform .25s ease,opacity .25s ease}
+ header .nav-toggle:checked+.nav-burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+ header .nav-toggle:checked+.nav-burger span:nth-child(2){opacity:0}
+ header .nav-toggle:checked+.nav-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+ header nav{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch!important;gap:0!important;padding:8px 6% 16px;background:rgba(252,248,241,.98);border-bottom:1px solid #e3d2ba;box-shadow:0 24px 40px rgba(107,85,67,.12)}
+ header .nav-toggle:checked~nav{display:flex!important}
+ header nav a{display:flex!important;align-items:center;min-height:48px;padding:10px 2px!important;font-size:.95rem!important;letter-spacing:.06em!important;border-bottom:1px solid #eee0cc;white-space:nowrap}
+ header nav a:last-child{border-bottom:0}
+ header nav a.line-link{display:none!important}
+ header nav>a:first-child{display:flex!important}
+ /* subpage simple header */
+ header>a:first-child{flex:1 1 auto;min-width:0;font-size:17px!important;letter-spacing:.18em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header>a:last-child{flex:0 0 auto;display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid #cdb28f;border-radius:999px;font-size:.88rem;letter-spacing:.05em!important;white-space:nowrap;line-height:1}
+ /* guide page nav */
+ main.paper>nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+ main.paper>nav b,main.paper>nav a{white-space:nowrap;font-size:.9rem;letter-spacing:.06em}
+ /* other mobile squeeze points */
+ .business-hours-bar{font-size:13px!important;padding:8px 4%!important;gap:6px!important;white-space:nowrap}
+ .hero h1,h1{letter-spacing:.03em!important}
+ .hero .button,.hero .text-link{white-space:nowrap}
+ #quick-menu{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #quick-menu::-webkit-scrollbar{display:none}
+ #quick-menu a{flex:0 0 auto!important;white-space:nowrap}
+ #quick-menu .monthly-shortcut{flex:0 0 auto!important}
+ .section-heading{flex-wrap:wrap;gap:8px}
+ .prices{flex-wrap:wrap;gap:6px 14px}
+ .card-actions{flex-wrap:wrap}
+ .card-actions>*{flex:1 1 40%}
+ footer{flex-wrap:wrap;gap:14px 20px;padding-bottom:110px!important}
+ .floating{right:14px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;max-width:calc(100vw - 28px);white-space:nowrap;font-size:.88rem!important;padding:11px 18px!important}
+ .chips{flex-wrap:wrap}
+ .filter-row{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ header .brand{font-size:15px!important;letter-spacing:.14em!important}
+ header .mobile-line{padding:0 11px;font-size:.82rem}
+ header>a:last-child{padding:0 11px;font-size:.82rem}
+}
+</style><style id="also-soft-typography">
+:root{--green:#6b5543;--cream:#fcf8f1;--ink:#4a3828;--muted:#776452;--gold:#8f6b47;--milk-tea:#d8be9e;--milk-tea-deep:#8f6b47;--rose-clay:#a26048;--sand:#f2e7d7}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important;font-weight:300;letter-spacing:.02em;line-height:1.85}
+p,li,td,th{line-height:1.9}
+h1,h2,h3,h4{font-family:"Cormorant Garamond","Noto Serif TC","Songti TC",serif!important;font-weight:500!important;letter-spacing:.06em}
+h1{line-height:1.45!important}
+h2{line-height:1.55!important}
+h3{line-height:1.6!important}
+.eyebrow,.folio,.social-label,.membership-top-label,.monthly-bank-label{font-family:"Cormorant Garamond","Noto Sans TC",sans-serif!important;letter-spacing:.32em!important;text-transform:uppercase;font-weight:500}
+.button,button,.monthly-poster-button{font-family:"Noto Sans TC","PingFang TC",sans-serif!important;font-weight:400;letter-spacing:.14em}
+.prices,.price-note,.native-booking-price,.dec-price{font-family:"Cormorant Garamond","Noto Serif TC",serif!important;letter-spacing:.04em}
+.hero-keywords{font-family:"Noto Serif TC","Songti TC",serif!important;letter-spacing:.28em!important;color:#a26048!important}
+nav a,header a,footer{font-family:"Noto Sans TC","PingFang TC",sans-serif!important;letter-spacing:.08em}
+</style><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#f7f4ee,#ebe7e1 76%);color:#4a3828;font:16px/1.65 system-ui,sans-serif;padding:24px}main{width:min(100%,565px);padding:clamp(22px,6vw,46px);background:#fffefa;border:1px solid #e5dfd8;border-radius:24px;box-shadow:0 18px 65px #3e2f2316}.brand{font:600 14px Georgia,serif;letter-spacing:.28em;color:#7f7468;padding-bottom:22px}h1,h2{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.35;margin:12px 0 14px}h1{font-size:clamp(27px,7vw,39px)}h2{font-size:23px}h1[tabindex="-1"]:focus{outline:none}p{margin:0 0 18px}.muted{color:#817971;font-size:14px}button,a.action{font:inherit;display:block;width:100%;padding:12px 16px;border-radius:12px;border:1px solid #e2dad1;background:#fcf8f1;color:#4a3828;text-align:left;cursor:pointer;margin:9px 0;text-decoration:none}button:hover,button:focus-visible{background:#f1eee9}button.primary,a.action{background:#7e6751;color:white;text-align:center;border-color:#7e6751}.link{border:none;background:transparent;text-align:center;text-decoration:underline}.bar{height:4px;background:#ede9e3;border-radius:30px;overflow:hidden}.fill{height:100%;background:#9b9188}.offer{padding:15px;border-radius:12px;background:#f5f3f1;margin:16px 0}.offer p{margin:4px 0 0}.status{min-height:1.5em;margin:0}
 </style><main><div class="brand">ALSO SPA</div><div id="screen"></div></main>
 <script>
 const quiz=[
@@ -24,3 +94,199 @@ screen.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{answers.push(
 function finish(){const count=[0,0,0,0];answers.forEach(i=>count[i]++);const max=Math.max(...count);const pick=[...answers].reverse().find(i=>count[i]===max);const [title,desc,key,ritual]=results[pick];const message='我做了 ALSO SPA 放鬆測驗，結果是「'+key+'」，想了解適合我的療程。';show('<p class="muted">你的放鬆提案</p><h1>'+title+'</h1><p>'+desc+'</p><div class="offer"><strong>'+ritual+'</strong><p>首次來店禮｜享有全身芳療 60 分鐘 $1,499</p></div><p class="muted">加好友後，傳送「'+key+'」，我們會依你的偏好協助安排。</p><p class="muted" id="opening">即將開啟官方 LINE。若未跳轉，請點下方按鈕。</p><a class="action" id="open-line" href="'+line+'" target="_blank" rel="noopener">加入 ALSO SPA 官方 LINE</a><button class="link" id="copy">複製諮詢訊息</button><p id="status" class="muted status" role="status"></p><button class="link" id="restart">再測一次</button><p class="muted">結果反映當下的放鬆偏好，供服務諮詢參考。</p>');const redirect=setTimeout(()=>window.location.assign(line),1600);document.querySelector('#open-line').onclick=()=>clearTimeout(redirect);document.querySelector('#restart').onclick=()=>{clearTimeout(redirect);start()};document.querySelector('#copy').onclick=async()=>{clearTimeout(redirect);document.querySelector('#opening').hidden=true;const status=document.querySelector('#status');try{await navigator.clipboard.writeText(message);status.textContent='已複製，請到官方 LINE 貼上。'}catch{status.textContent=message}}}
 start();
 </script></html>
+
+<style id="also-light-milk-tea-v3">
+/* ALSO SPA v3 — light milk tea, hairlines, texture, type scale (design evaluation 2026-12-27) */
+:root{
+--green:#6b5543;--cream:#fcf8f1;--ink:#4a3828;--muted:#776452;--gold:#8f6b47;
+--milk-tea:#d8be9e;--milk-tea-deep:#8f6b47;--rose-clay:#a26048;--sand:#f2e7d7;
+--paper:#fcf8f1;--card:#fffefa;--hairline:#e3d2ba;--hairline-soft:#eee0cc;
+--line-gold:#c6a87f;--footer:#6b5543;
+--fs-eyebrow:.72rem;--fs-small:.82rem;--fs-body:1rem;--fs-lead:1.13rem;
+--fs-h3:clamp(1.18rem,1.05rem + .6vw,1.42rem);
+--fs-h2:clamp(1.65rem,1.35rem + 1.5vw,2.45rem);
+--fs-h1:clamp(2.15rem,1.7rem + 2.6vw,3.6rem);
+--space-section:clamp(4.5rem,9vw,7.5rem);
+}
+html{scroll-behavior:smooth}
+body{
+background-color:var(--paper)!important;color:var(--ink);
+font-size:var(--fs-body);line-height:1.9;letter-spacing:.02em;
+background-image:
+ radial-gradient(ellipse 90% 55% at 50% -5%,rgba(216,190,158,.20),transparent 65%),
+ radial-gradient(ellipse 70% 45% at 100% 38%,rgba(242,231,215,.55),transparent 70%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E")!important;
+}
+/* type scale — 1.25 modular, responsive clamp */
+h1{font-size:var(--fs-h1)!important;line-height:1.38!important;letter-spacing:.05em!important;font-weight:500!important}
+h2{font-size:var(--fs-h2)!important;line-height:1.45!important;letter-spacing:.05em!important;font-weight:500!important}
+h3{font-size:var(--fs-h3)!important;line-height:1.55!important;letter-spacing:.04em!important}
+h4{font-size:1.06rem!important;line-height:1.6!important;letter-spacing:.04em!important}
+p,li{font-size:var(--fs-body);line-height:1.95}
+small,.meta,.price-note{font-size:var(--fs-small)!important;line-height:1.8!important}
+.eyebrow,.folio,.social-label,.membership-top-label,.monthly-bank-label{
+font-size:var(--fs-eyebrow)!important;letter-spacing:.32em!important;color:var(--gold)!important;
+display:inline-flex;align-items:center;gap:.9em}
+.eyebrow::before,.folio::before{content:"";width:2.2em;height:1px;background:linear-gradient(90deg,transparent,var(--line-gold))}
+.eyebrow::after,.folio::after{content:"";width:2.2em;height:1px;background:linear-gradient(90deg,var(--line-gold),transparent)}
+.hero-keywords{color:var(--rose-clay)!important;font-size:.86rem!important}
+/* generous international-brand whitespace */
+/* section spacing below hero rule */
+.section-heading,.menu-choice-heading{margin-bottom:clamp(2rem,5vw,3.5rem)}
+.section-heading h2,.menu-choice-heading h2{position:relative;padding-bottom:1.1rem}
+.section-heading h2::after,.menu-choice-heading h2::after{
+content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--line-gold),transparent)}
+.section-heading h2::before,.menu-choice-heading h2::before{
+content:"◆";position:absolute;left:50%;bottom:-.42em;transform:translateX(-50%);
+font-size:.5rem;color:var(--line-gold);background:var(--paper);padding:0 .6em;z-index:1}
+/* hairline system */
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--hairline),transparent);margin:3rem auto}
+.card,.member-card,.type-card,.homecare-item,.guest-booking-card{
+background:var(--card)!important;border:1px solid var(--hairline-soft)!important;
+border-radius:22px!important;box-shadow:0 18px 45px rgba(160,124,87,.08)!important}
+.card{overflow:hidden}
+.card-body{padding:clamp(1.35rem,3vw,2rem)!important}
+.prices{border-top:1px solid var(--hairline-soft);padding-top:.9rem;margin-top:1rem;
+font-size:1.28rem!important;color:var(--ink)!important}
+.price-note{color:var(--muted)!important}
+.meta{color:var(--muted)!important;letter-spacing:.06em}
+header,nav{border-bottom:1px solid var(--hairline-soft)!important;
+background:rgba(252,248,241,.92)!important;backdrop-filter:blur(14px)}
+footer{background:linear-gradient(180deg,#75604c,var(--footer))!important;color:#f4e9d8!important;
+border-top:1px solid var(--hairline)}
+footer a{color:#f4e9d8!important}
+.footer-social{border-top:1px solid rgba(244,233,216,.28)!important;padding-top:1.4rem}
+/* buttons — light milk tea, deep cocoa text, 48px touch target */
+.button,button,.monthly-poster-button{
+min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+padding:.85rem 1.9rem!important;border-radius:999px!important;
+font-size:.94rem!important;letter-spacing:.14em!important;line-height:1.4!important;
+transition:background .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease}
+.button:not(.outline),button:not(.outline){
+background:linear-gradient(180deg,#e2cbae,var(--milk-tea))!important;color:#4a3828!important;
+border:1px solid #cdb28f!important;box-shadow:0 10px 26px rgba(160,124,87,.16)!important}
+.button:not(.outline):hover,button:not(.outline):hover{
+background:linear-gradient(180deg,#d8be9e,#c9ab84)!important;transform:translateY(-1px)}
+.button.outline,.outline{background:transparent!important;color:#6b5543!important;
+border:1px solid var(--hairline)!important;box-shadow:none!important}
+.button.outline:hover,.outline:hover{border-color:var(--line-gold)!important;background:rgba(242,231,215,.5)!important}
+.text-link{color:var(--milk-tea-deep)!important;text-underline-offset:.35em;
+text-decoration-color:var(--hairline)!important}
+.text-link:hover{text-decoration-color:var(--line-gold)!important}
+/* images — arch frame + fine mat border, spa editorial feel */
+.hero>img,.hero img{border-radius:999px 999px 26px 26px!important;
+border:1px solid var(--hairline)!important;padding:10px;background:var(--card);
+box-shadow:0 30px 70px rgba(160,124,87,.16)!important}
+.card img,.forest-tiles img,.member-card img{
+border-radius:18px!important;border:1px solid var(--hairline-soft)}
+img{filter:saturate(.96) brightness(1.015)}
+/* form fields hairline */
+input,select,textarea{background:var(--card)!important;border:1px solid var(--hairline)!important;
+border-radius:14px!important;color:var(--ink)!important;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--line-gold);outline-offset:2px}
+.chips button,.filter-row button{min-height:44px}
+@media(max-width:700px){
+ :root{--space-section:4rem}
+ body{font-size:.98rem}
+ h1{line-height:1.42!important}
+ .button,button{padding:.85rem 1.45rem!important}
+ .hero>img,.hero img{border-radius:160px 160px 22px 22px!important;padding:7px}
+ section{padding-left:1.15rem;padding-right:1.15rem}
+}
+
+/* hero — light milk-tea editorial, dark anchor only in footer */
+.hero{background:linear-gradient(160deg,#fdfaf4 0%,#f7eddc 58%,#efdfc9 100%)!important;color:var(--ink)!important}
+.hero h1,.hero h2,.hero p,.hero .hero-philosophy{color:var(--ink)!important}
+.hero .eyebrow{color:var(--gold)!important}
+.hero .hero-keywords{color:var(--rose-clay)!important}
+section:not(.hero){padding-top:var(--space-section);padding-bottom:var(--space-section)}
+section.line{padding-top:clamp(2.2rem,5vw,3.5rem);padding-bottom:clamp(2.2rem,5vw,3.5rem);border-top:1px solid var(--hairline-soft)}
+main.paper{background:transparent!important}
+</style>
+<style id="also-line-button-polish">
+/* ALSO SPA LINE button polish 2026-12-27 — no arrow, quiet luxury pill */
+header nav a.line-link,header a.header-cta{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;padding:11px 24px 11px 27px;border:1px solid #c6a87f;border-radius:999px;background:linear-gradient(180deg,rgba(255,253,250,.72),rgba(216,190,158,.30));color:#4a3828!important;font-size:.88rem;font-weight:500;letter-spacing:.18em;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 12px rgba(139,109,79,.10);transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s ease}
+header nav a.line-link:hover,header a.header-cta:hover{background:linear-gradient(180deg,#f0dfc6,#dec39f);border-color:#b89468;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px rgba(139,109,79,.16);transform:translateY(-1px)}
+footer a.footer-line{letter-spacing:.14em;font-weight:500;border-bottom:1px solid rgba(198,168,127,.55);padding-bottom:2px;transition:border-color .35s ease,opacity .35s ease}
+footer a.footer-line:hover{border-color:#c6a87f;opacity:.85}
+.floating{letter-spacing:.14em!important;border:1px solid rgba(198,168,127,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(74,56,40,.18)!important;transition:transform .35s ease,box-shadow .35s ease,background .35s ease}
+.floating:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 28px rgba(74,56,40,.20)!important}
+@media(max-width:768px){
+ header .mobile-line{height:40px;padding:0 16px 0 18px;border:1px solid #c6a87f!important;border-radius:999px;background:linear-gradient(180deg,#f4e6d0,#e2c9a6)!important;color:#4a3828!important;font-size:.88rem;font-weight:500;letter-spacing:.14em!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(139,109,79,.14);transition:background .35s ease,box-shadow .35s ease,transform .35s ease}
+ header .mobile-line:active{background:linear-gradient(180deg,#ecd9ba,#d8be9e)!important;transform:translateY(1px)}
+ header a.header-cta{height:40px;padding:0 16px 0 18px;font-size:.88rem;letter-spacing:.14em;background:linear-gradient(180deg,#f4e6d0,#e2c9a6)}
+ header nav a.line-link{display:none!important}
+}
+@media(max-width:380px){
+ header .mobile-line{padding:0 13px 0 15px;font-size:.84rem;letter-spacing:.12em!important}
+ header a.header-cta{padding:0 13px 0 15px;font-size:.84rem;letter-spacing:.12em}
+}
+</style><style id="also-quiz-rect">button.primary,button[data-answer]{border-radius:6px!important;min-height:48px;padding:.8em 1.6em!important;font-weight:500;letter-spacing:.12em;background:linear-gradient(180deg,#EAD9BE,#D8BE9E 55%,#C9A87F)!important;color:#4A3828!important;border:1px solid #B9976B!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 0 #B9976B,0 8px 16px rgba(122,92,62,.20)!important;transition:transform .18s ease,box-shadow .18s ease}button.primary:active,button[data-answer]:active{transform:translateY(2px)}button.link{border-radius:6px!important;min-height:44px;padding:.55em 1.1em!important;background:linear-gradient(180deg,#FFFEFA,#F6ECDB)!important;color:#5A4636!important;border:1px solid #D8BE9E!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 #E3D2BA!important}</style><style id="also-3d-rect-buttons">
+/* 立體長方形按鈕（2026-12-27）：無箭頭、小圓角、漸層+高光+厚度影 */
+a.button,button.button,.cta,a.cta,.mobile-line,.line-link.button,.floating,.booking-add,.monthly-poster-button,.monthly-shortcut,.chips a,.chips button,.filters button,.filter-row button,.detail-booking-actions a,.detail-booking-actions button,.text-link,.back{
+ border-radius:6px!important;white-space:nowrap;font-weight:500;letter-spacing:.12em;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+/* 主按鈕：實心淺奶茶漸層＋深可可字 */
+a.button:not(.outline),button.button:not(.outline),.mobile-line,.floating,.booking-add,.detail-booking-actions a,.detail-booking-actions button{
+ background:linear-gradient(180deg,#EAD9BE 0%,#D8BE9E 55%,#C9A87F 100%)!important;color:#4A3828!important;
+ border:1px solid #B9976B!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(122,92,62,.25),0 3px 0 #B9976B,0 8px 16px rgba(122,92,62,.20)!important;
+}
+a.button:not(.outline):hover,button.button:not(.outline):hover,.mobile-line:hover,.floating:hover,.booking-add:hover{
+ transform:translateY(-1px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(122,92,62,.25),0 4px 0 #B9976B,0 12px 22px rgba(122,92,62,.24)!important;
+}
+a.button:not(.outline):active,button.button:not(.outline):active,.mobile-line:active,.floating:active,.booking-add:active{
+ transform:translateY(2px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #B9976B,0 4px 8px rgba(122,92,62,.18)!important;
+}
+/* 次按鈕/選項：淺底細框、輕立體 */
+a.button.outline,button.button.outline,.cta,.monthly-poster-button,.monthly-shortcut,.chips a,.chips button,.filters button,.filter-row button,.text-link,.back{
+ background:linear-gradient(180deg,#FFFEFA 0%,#F6ECDB 100%)!important;color:#5A4636!important;
+ border:1px solid #D8BE9E!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 #E3D2BA,0 5px 12px rgba(122,92,62,.12)!important;
+ display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+}
+a.button.outline:hover,button.button.outline:hover,.cta:hover,.chips a:hover,.filters button:hover,.filter-row button:hover,.text-link:hover{
+ transform:translateY(-1px);border-color:#C6A87F!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 #D8BE9E,0 8px 16px rgba(122,92,62,.16)!important;
+}
+a.button.outline:active,button.button.outline:active,.cta:active,.chips a:active,.filters button:active,.text-link:active{
+ transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 #D8BE9E,0 3px 6px rgba(122,92,62,.12)!important;
+}
+/* 篩選選中狀態 */
+.filters button.active,.filter-row button.active,.chips a.active,.chips button.active,[aria-pressed="true"]{
+ background:linear-gradient(180deg,#D8BE9E,#C6A87F)!important;color:#4A3828!important;border-color:#B9976B!important;
+ box-shadow:inset 0 2px 4px rgba(122,92,62,.28),0 1px 0 #B9976B!important;
+}
+/* 尺寸：好點、不換行 */
+a.button,button.button,.cta,.booking-add{min-height:48px;padding:.8em 1.6em!important}
+.chips a,.chips button,.filters button,.filter-row button,.text-link{min-height:44px;padding:.55em 1.1em!important}
+.mobile-line{min-height:40px;display:inline-flex;align-items:center;padding:.45em 1em!important}
+.floating{min-height:48px;display:inline-flex;align-items:center;gap:.5em;padding:.7em 1.3em!important}
+@media(max-width:640px){a.button,button.button{padding:.8em 1.2em!important}}
+</style>
+<style id="also-3d-rect-header-fix">
+/* 桌機頂部 LINE/預約按鈕納入立體長方形（2026-12-27 小修） */
+header nav a.line-link,header a.header-cta{
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;
+ padding:11px 24px 11px 27px;border:1px solid #B9976B!important;border-radius:6px!important;
+ background:linear-gradient(180deg,#EAD9BE 0%,#D8BE9E 55%,#C9A87F 100%)!important;color:#4A3828!important;
+ font-size:.88rem;font-weight:500;letter-spacing:.18em;text-decoration:none;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(122,92,62,.25),0 3px 0 #B9976B,0 8px 16px rgba(122,92,62,.20)!important;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+header nav a.line-link:hover,header a.header-cta:hover{transform:translateY(-1px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(122,92,62,.25),0 4px 0 #B9976B,0 12px 22px rgba(122,92,62,.24)!important}
+header nav a.line-link:active,header a.header-cta:active{transform:translateY(2px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #B9976B,0 4px 8px rgba(122,92,62,.18)!important}
+.monthly-month,.monthly-motion-toggle,.monthly-bank-code{border-radius:6px!important}
+@media(max-width:768px){
+ header a.header-cta,header>a:last-child{height:40px;padding:0 16px 0 18px;border-radius:6px!important;
+  background:linear-gradient(180deg,#EAD9BE 0%,#D8BE9E 55%,#C9A87F 100%)!important;color:#4A3828!important;
+  border:1px solid #B9976B!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 0 #B9976B,0 6px 12px rgba(122,92,62,.18)!important}
+ header nav a.line-link{display:none!important}
+}
+</style>
