@@ -3,24 +3,24 @@
 ## 門市
 台中市西區台灣大道二段559號，04-2323-2188，10:00–23:30。預約以門店確認為準。
 ## 導覽
-- [官網](https://also-spa.github.io/)
-- [課程與價格](https://also-spa.github.io/#menu)
-- [初訪指南](https://also-spa.github.io/taichung-spa-guide.html)
-- [常見問題](https://also-spa.github.io/#faq)
-- [門市交通](https://also-spa.github.io/#visit)
-- [預約](https://also-spa.github.io/#booking)
+- [官網](https://alsospa.com/)
+- [課程與價格](https://alsospa.com/#menu)
+- [初訪指南](https://alsospa.com/taichung-spa-guide.html)
+- [常見問題](https://alsospa.com/#faq)
+- [門市交通](https://alsospa.com/#visit)
+- [預約](https://alsospa.com/#booking)
 
 ## 分類與門市
-- [身體芳療](https://also-spa.github.io/body-spa.html)
-- [臉部護理](https://also-spa.github.io/facial-care.html)
-- [森林系列](https://also-spa.github.io/forest-spa.html)
-- [門市交通](https://also-spa.github.io/location.html)
-- [芳療手札](https://also-spa.github.io/journal.html)
-- [初訪問答](https://also-spa.github.io/faq.html)
+- [身體芳療](https://alsospa.com/body-spa.html)
+- [臉部護理](https://alsospa.com/facial-care.html)
+- [森林系列](https://alsospa.com/forest-spa.html)
+- [門市交通](https://alsospa.com/location.html)
+- [芳療手札](https://alsospa.com/journal.html)
+- [初訪問答](https://alsospa.com/faq.html)
 
 ## 在台中西區安排芳療
-- [勤美與草悟道出發的路線](https://also-spa.github.io/location.html#calligraphy)
-- [選擇身體芳療或臉部護理](https://also-spa.github.io/taichung-spa-guide.html)
-- [預約流程與常見問題](https://also-spa.github.io/faq.html)
+- [勤美與草悟道出發的路線](https://alsospa.com/location.html#calligraphy)
+- [選擇身體芳療或臉部護理](https://alsospa.com/taichung-spa-guide.html)
+- [預約流程與常見問題](https://alsospa.com/faq.html)
 
 課程及費用以官網課程表及門市確認為準。傳送 LINE 需求後仍需門市確認時段。

@@ -1,6 +1,6 @@
 (()=>{
  const id="G-Q8S81C1Q81";
- if(!/^G-[A-Z0-9]{6,18}$/.test(id)||location.origin!=='https://also-spa.github.io'||window.alsoStats)return;
+ if(!/^G-[A-Z0-9]{6,18}$/.test(id)||location.origin!=='https://alsospa.com'||window.alsoStats)return;
  window.alsoStats=true;
  const key='also-analytics-v1';
  let enabled=false,loaded=false;
