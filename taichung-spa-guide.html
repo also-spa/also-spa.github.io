@@ -345,6 +345,12 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
 /* other dark blocks: visit section children inherit light */
 #visit,#visit *{color:#fcf8f1!important;-webkit-text-fill-color:#fcf8f1!important}
 #visit a{text-decoration-color:#c6a87f}
+</style><style id="also-contrast-fix">
+/* WCAG non-text contrast >=3:1: secondary gold border darkened #C6A87F(2.13:1) -> #A8845C(3.24:1 on cream) */
+:root{--also-gold:#a8845c}
+.scale span{border-color:#a8845c}
+.field input,.field textarea{border-color:#a8845c}
+footer .footer-social{border-color:#c6a87f!important}/* on dark cocoa #6B5543 = 3.10:1 */
 </style></head><body><main class="paper"><nav><b>ALSO SPA</b><a href="journal.html">回芳療手札</a></nav>
 <div class="folio">芳療手札　／　01　初訪指南</div><article><h1>台中 SPA 怎麼選？第一次預約，身體芳療和臉部護理哪個適合妳？</h1>
 <p>如果今天最想讓肩背和雙腿放鬆，先看<a href="body-spa.html">身體芳療</a>。想把時間留給清潔、毛孔管理或保濕，就從<a href="facial-care.html">臉部護理</a>開始。兩種都想試？有些臉部課程會在敷膜時安排頭肩頸放鬆。</p>

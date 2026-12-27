@@ -21,27 +21,44 @@
   script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
   document.head.append(script);
  }
+ /* 統一事件入口：feedback 等頁面可呼叫 alsoTrack('feedback_submit',{...}) */
+ window.alsoTrack=(name,params={})=>{if(enabled)ga('event',name,{...fields,...params,transport_type:'beacon'});};
+ function entryOf(el){
+  if(location.pathname.endsWith('feedback.html'))return 'feedback';
+  if(el.closest('footer'))return 'footer';
+  if(el.closest('header,nav'))return 'header';
+  if(el.closest('.floating-booking,.booking-float,[class*="float"]')||/我的預約/.test(el.textContent||''))return 'floating';
+  if(el.closest('.card,.course-card,[data-course],article'))return 'course';
+  if(el.closest('.hero,section:first-of-type'))return 'hero';
+  return 'other';
+ }
  document.addEventListener('click',e=>{
   if(!enabled||e.defaultPrevented)return;
+  const sel=e.target.closest?.('[data-select]');
+  if(sel){ga('event','add_booking',{...fields,course_id:sel.dataset.select,entry:entryOf(sel),transport_type:'beacon'});return;}
+  const det=e.target.closest?.('[data-detail]');
+  if(det){ga('event','course_view',{...fields,course_id:det.dataset.detail,entry:entryOf(det),transport_type:'beacon'});return;}
   const a=e.target.closest?.('a[href]');
   if(!a||a.getAttribute('aria-disabled')==='true')return;
   const u=new URL(a.href,location.href);
   if(u.origin!=='https://line.me'||!/^\/R\/oaMessage\/(%40|@)alsospa\/?$/i.test(u.pathname))return;
   const booking=a.id==='booking-chat';
   if(booking&&!u.search)return;
-  ga('event',booking?'line_booking_click':'line_contact_click',{...fields,transport_type:'beacon'});
+  const entry=entryOf(a);
+  ga('event','line_click',{...fields,entry,booking:booking?1:0,transport_type:'beacon'});
+  ga('event',booking?'line_booking_click':'line_contact_click',{...fields,entry,transport_type:'beacon'});
  });
 
  /* Cookie 同意：首次造訪底部自動彈出，之後由 footer 小字連結重開 */
  const style=document.createElement('style');
  style.textContent=`
- .also-cookie-banner{position:fixed;left:50%;bottom:16px;transform:translate(-50%,16px);z-index:2147483646;width:min(920px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#FCF8F1;color:#4A3A2E;border:1px solid #C6A87F;border-radius:2px;padding:14px 18px;box-shadow:0 10px 32px rgba(90,70,54,.14);font:300 13px/1.7 "Noto Sans TC",sans-serif;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+ .also-cookie-banner{position:fixed;left:50%;bottom:16px;transform:translate(-50%,16px);z-index:2147483646;width:min(920px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#FCF8F1;color:#4A3A2E;border:1px solid #A8845C;border-radius:2px;padding:14px 18px;box-shadow:0 10px 32px rgba(90,70,54,.14);font:300 13px/1.7 "Noto Sans TC",sans-serif;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
  .also-cookie-banner.also-show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
  .also-cookie-banner p{margin:0;flex:1 1 320px}
  .also-cookie-actions{display:flex;gap:10px;align-items:center;margin-left:auto}
  .also-cookie-btn{min-height:40px;padding:0 22px;background:transparent;border:1px solid #5A4636;border-radius:2px;color:#5A4636;font:500 13px/1 "Noto Sans TC",sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .3s ease,color .3s ease}
  .also-cookie-btn:hover,.also-cookie-btn:active,.also-cookie-btn:focus-visible{background:#5A4636;color:#FCF8F1}
- .also-cookie-btn.also-cookie-reject{border-color:#C6A87F}
+ .also-cookie-btn.also-cookie-reject{border-color:#A8845C}
  .also-cookie-close{background:none;border:0;color:#756355;font-size:18px;line-height:1;padding:6px;cursor:pointer}
  .also-cookie-link{display:inline-block;background:none;border:0;padding:6px 2px;color:#FCF8F1;opacity:.85;font:300 12px/1.6 "Noto Sans TC",sans-serif;letter-spacing:.12em;cursor:pointer;text-decoration:none}
  .also-cookie-link:hover,.also-cookie-link:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#C6A87F}

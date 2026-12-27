@@ -49,7 +49,7 @@ h1{font-family:"Noto Serif TC",serif;font-weight:500;font-size:clamp(2rem,6vw,2.
 .scale label{flex:1;cursor:pointer}
 .scale input{position:absolute;opacity:0}
 .scale span{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #E3D2BA;padding:12px 2px;font-size:.72rem;letter-spacing:.08em;color:#756355;transition:all .35s;background:#FCF8F1}
-.scale b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:500;color:#8C6D4F;line-height:1}
+.scale-nps{flex-wrap:wrap}.scale-nps label{flex:1 1 15%;min-width:52px}.scale b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:500;color:#8C6D4F;line-height:1}
 .scale input:checked+span{background:#4A3828;border-color:#4A3828;color:#FAF5EC}
 .scale input:checked+span b{color:#EAD9BE}
 .scale input:focus-visible+span{outline:1px solid #B9976B;outline-offset:2px}
@@ -108,6 +108,12 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
 /* other dark blocks: visit section children inherit light */
 #visit,#visit *{color:#fcf8f1!important;-webkit-text-fill-color:#fcf8f1!important}
 #visit a{text-decoration-color:#c6a87f}
+</style><style id="also-contrast-fix">
+/* WCAG non-text contrast >=3:1: secondary gold border darkened #C6A87F(2.13:1) -> #A8845C(3.24:1 on cream) */
+:root{--also-gold:#a8845c}
+.scale span{border-color:#a8845c}
+.field input,.field textarea{border-color:#a8845c}
+footer .footer-social{border-color:#c6a87f!important}/* on dark cocoa #6B5543 = 3.10:1 */
 </style></head>
 <body>
 <header>
@@ -132,6 +138,7 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
 <section class="q" data-q="服務態度"><p class="en">Hospitality</p><h2>四、服務態度</h2><p>接待、溝通與貼心程度是否符合期待？</p><div class="scale"></div><p class="err">請選擇一個分數</p></section>
 <section class="q" data-q="再次造訪與推薦意願"><p class="en">Loyalty</p><h2>五、再次造訪與推薦意願</h2><p>您願意再次造訪，或推薦給朋友嗎？</p><div class="scale"></div><p class="err">請選擇一個分數</p></section>
 
+<section class="q" data-q="推薦意願 NPS" data-type="nps"><p class="en">Recommend</p><h2>六、推薦意願</h2><p>您有多大意願推薦 ALSO SPA 給朋友？（0 分完全不會，10 分非常願意）</p><div class="scale scale-nps"></div><p class="err">請選擇一個分數</p></section>
 <div class="field"><label for="course">本次課程／芳療師（選填）</label><input id="course" type="text" placeholder="例：忘憂森林 120 分鐘"></div>
 <div class="field"><label for="comment">想對我們說的話（選填）</label><textarea id="comment" rows="4" placeholder="任何感受與建議，我們都珍惜"></textarea></div>
 <div class="field"><label for="contact">姓名或手機末三碼（選填，方便我們回覆您）</label><input id="contact" type="text" inputmode="numeric" placeholder="例：王小姐／123"></div>
@@ -143,7 +150,7 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
 <section class="thanks" id="thanks">
 <p class="eyebrow">Thank You</p>
 <h2>謝謝您的回饋</h2>
-<p>本次平均滿意度</p>
+<p>本次平均滿意度 CSI</p>
 <p class="avg" id="avg">—</p>
 <div class="summary" id="summary"></div>
 <a class="submit" id="line-send" href="#" target="_top" style="text-decoration:none">開啟官方 LINE 傳送結果</a>
@@ -159,12 +166,20 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
  var labels=['非常不滿意','不滿意','普通','滿意','非常滿意'];
  document.querySelectorAll('.q').forEach(function(sec,qi){
   var scale=sec.querySelector('.scale');
-  labels.forEach(function(lab,i){
-   var v=i+1;
-   var l=document.createElement('label');
-   l.innerHTML='<input type="radio" name="q'+qi+'" value="'+v+'"><span><b>'+v+'</b>'+lab+'</span>';
-   scale.appendChild(l);
-  });
+  if(sec.dataset.type==='nps'){
+   for(var v=0;v<=10;v++){
+    var l=document.createElement('label');
+    l.innerHTML='<input type="radio" name="q'+qi+'" value="'+v+'"><span><b>'+v+'</b>'+(v===0?'完全不會':v===10?'非常願意':'')+'</span>';
+    scale.appendChild(l);
+   }
+  }else{
+   labels.forEach(function(lab,i){
+    var v=i+1;
+    var l=document.createElement('label');
+    l.innerHTML='<input type="radio" name="q'+qi+'" value="'+v+'"><span><b>'+v+'</b>'+lab+'</span>';
+    scale.appendChild(l);
+   });
+  }
   sec.addEventListener('change',function(){sec.classList.remove('missing')});
  });
  document.getElementById('feedback-form').addEventListener('submit',function(e){
@@ -177,10 +192,11 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
    else scores.push(parseInt(picked.value,10));
   });
   if(firstMissing){firstMissing.scrollIntoView({behavior:'smooth',block:'center'});return}
-  var avg=(scores.reduce(function(a,b){return a+b},0)/scores.length).toFixed(1);
+  var csi=scores.slice(0,5);var avg=(csi.reduce(function(a,b){return a+b},0)/csi.length).toFixed(1);var nps=scores[5];
   var lines=['【ALSO SPA 滿意度回饋】'];
-  secs.forEach(function(sec,i){lines.push((i+1)+'. '+sec.dataset.q+'：'+scores[i]+' / 5')});
-  lines.push('平均滿意度：'+avg+' / 5');
+  secs.slice(0,5).forEach(function(sec,i){lines.push((i+1)+'. '+sec.dataset.q+'：'+scores[i]+' / 5')});
+  lines.push('平均滿意度 CSI：'+avg+' / 5');
+  lines.push('6. 推薦意願 NPS：'+nps+' / 10');
   var course=document.getElementById('course').value.trim();
   var comment=document.getElementById('comment').value.trim();
   var contact=document.getElementById('contact').value.trim();
@@ -190,6 +206,7 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
   var text=lines.join('\n');
   var url='https://line.me/R/oaMessage/%40alsospa/?'+encodeURIComponent(text);
   document.getElementById('avg').textContent=avg+' / 5';
+  if(window.alsoTrack)window.alsoTrack('feedback_submit',{csi_avg:parseFloat(avg),nps_score:nps});
   document.getElementById('summary').textContent=text;
   document.getElementById('line-send').href=url;
   document.getElementById('feedback-form').style.display='none';

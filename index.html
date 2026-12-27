@@ -636,6 +636,12 @@ footer .footer-bottom{border-top:1px solid rgba(232,220,200,.35)!important}
 /* other dark blocks: visit section children inherit light */
 #visit,#visit *{color:#fcf8f1!important;-webkit-text-fill-color:#fcf8f1!important}
 #visit a{text-decoration-color:#c6a87f}
+</style><style id="also-contrast-fix">
+/* WCAG non-text contrast >=3:1: secondary gold border darkened #C6A87F(2.13:1) -> #A8845C(3.24:1 on cream) */
+:root{--also-gold:#a8845c}
+.scale span{border-color:#a8845c}
+.field input,.field textarea{border-color:#a8845c}
+footer .footer-social{border-color:#c6a87f!important}/* on dark cocoa #6B5543 = 3.10:1 */
 </style></head>
 <body><div class="business-hours-bar" aria-label="營業時間"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>營業時間</span><strong>10:00–23:30</strong></div><header><a class="brand" href="#">ALSO SPA <small>BODY · MIND · SOUL</small></a><a class="mobile-line" href="https://line.me/R/oaMessage/%40alsospa" target="_top">LINE 洽詢</a><input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="開啟選單"><label class="nav-burger" for="nav-toggle" aria-label="選單"><span></span><span></span><span></span></label><nav><a href="#recommend">找適合我的課程</a><a href="#menu">探索菜單</a><a href="#about">認識 ALSO</a><a href="#journal">芳療手札</a><a href="feedback.html">滿意度回饋</a><a class="line-link" href="https://line.me/R/oaMessage/%40alsospa" target="_top">LINE 洽詢</a></nav></header>
 <nav id="quick-menu" class="chips" aria-label="快捷菜單"><a class="monthly-shortcut" href="#monthly-offer">本月活動</a><a href="#menu-all" data-group="全部">全部課程</a><a href="#menu-face" data-group="臉部">臉部護理</a><a href="#menu-body" data-group="身體">身體芳療</a><a href="#menu-forest" data-group="森林系列">森林系列</a><a href="#journal">芳療手札</a></nav>
