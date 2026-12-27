@@ -31,24 +31,70 @@
   if(booking&&!u.search)return;
   ga('event',booking?'line_booking_click':'line_contact_click',{...fields,transport_type:'beacon'});
  });
+
+ /* Cookie 同意：首次造訪底部自動彈出，之後由 footer 小字連結重開 */
+ const style=document.createElement('style');
+ style.textContent=`
+ .also-cookie-banner{position:fixed;left:50%;bottom:16px;transform:translate(-50%,16px);z-index:2147483646;width:min(920px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:#FCF8F1;color:#4A3A2E;border:1px solid #C6A87F;border-radius:2px;padding:14px 18px;box-shadow:0 10px 32px rgba(90,70,54,.14);font:300 13px/1.7 "Noto Sans TC",sans-serif;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+ .also-cookie-banner.also-show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+ .also-cookie-banner p{margin:0;flex:1 1 320px}
+ .also-cookie-actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+ .also-cookie-btn{min-height:40px;padding:0 22px;background:transparent;border:1px solid #5A4636;border-radius:2px;color:#5A4636;font:500 13px/1 "Noto Sans TC",sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .3s ease,color .3s ease}
+ .also-cookie-btn:hover,.also-cookie-btn:active,.also-cookie-btn:focus-visible{background:#5A4636;color:#FCF8F1}
+ .also-cookie-btn.also-cookie-reject{border-color:#C6A87F}
+ .also-cookie-close{background:none;border:0;color:#756355;font-size:18px;line-height:1;padding:6px;cursor:pointer}
+ .also-cookie-link{display:inline-block;background:none;border:0;padding:6px 2px;color:#FCF8F1;opacity:.85;font:300 12px/1.6 "Noto Sans TC",sans-serif;letter-spacing:.12em;cursor:pointer;text-decoration:none}
+ .also-cookie-link:hover,.also-cookie-link:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#C6A87F}
+ .also-cookie-link.also-cookie-link-light{color:#756355;display:block;margin:0 auto 28px;text-align:center}
+ @media(max-width:640px){.also-cookie-banner{bottom:10px;padding:12px 14px}.also-cookie-actions{margin-left:0}.also-cookie-btn{flex:1}}`;
+ document.head.append(style);
+
  const box=document.createElement('aside');
- box.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483646;background:#fffaf2;color:#263e37;padding:16px;border-radius:12px;box-shadow:0 4px 22px #0002;max-width:min(365px,85vw);font:15px/1.6 sans-serif';
- box.textContent='允許 Google Analytics 使用 Cookie 統計瀏覽與 LINE 點擊嗎？拒絕仍可預約。可在頁尾隨時變更。';
- const prefs=document.createElement('button');
- prefs.textContent='分析 Cookie 設定';prefs.onclick=()=>box.hidden=false;
- prefs.style.cssText='display:block;margin:16px auto 100px;padding:10px;background:#fffaf2;color:#263e37';
- document.body.append(prefs,box);
- for(const [label,v] of [['拒絕','no'],['允許','yes']]){
-  const btn=document.createElement('button');btn.textContent=label;
-  btn.style.cssText='margin:10px 8px 0 0;padding:10px 18px;background:#263e37;color:white;border:0;border-radius:6px;cursor:pointer';
-  btn.onclick=()=>{
-   try{localStorage.setItem(key,v)}catch{}
-   box.hidden=true;
-   if(v==='yes')start();
-   else{enabled=false;window['ga-disable-'+id]=true;
-    if(loaded)ga('consent','update',{analytics_storage:'denied'});
-   }
-  };box.append(btn);
+ box.className='also-cookie-banner';
+ box.setAttribute('role','dialog');
+ box.setAttribute('aria-label','Cookie 設定');
+ box.innerHTML='<p>我們使用分析 Cookie 了解網站使用情況，協助改善服務。拒絕不影響預約，可隨時在頁尾更改。</p>';
+ const actions=document.createElement('div');
+ actions.className='also-cookie-actions';
+ box.append(actions);
+
+ function choose(v){
+  try{localStorage.setItem(key,v)}catch{}
+  hide();
+  if(v==='yes')start();
+  else{enabled=false;window['ga-disable-'+id]=true;
+   if(loaded)ga('consent','update',{analytics_storage:'denied'});
+  }
  }
- try{const v=localStorage.getItem(key);box.hidden=['yes','no'].includes(v);if(v==='yes')start()}catch{}
+ for(const [label,v] of [['同意','yes'],['拒絕','no']]){
+  const btn=document.createElement('button');
+  btn.type='button';btn.textContent=label;
+  btn.className='also-cookie-btn'+(v==='no'?' also-cookie-reject':'');
+  btn.onclick=()=>choose(v);
+  actions.append(btn);
+ }
+ const close=document.createElement('button');
+ close.type='button';close.className='also-cookie-close';
+ close.textContent='×';close.setAttribute('aria-label','關閉');
+ close.onclick=()=>{try{sessionStorage.setItem(key+'-dismissed','1')}catch{} hide();};
+ actions.append(close);
+ document.body.append(box);
+
+ function show(){requestAnimationFrame(()=>box.classList.add('also-show'));}
+ function hide(){box.classList.remove('also-show');}
+
+ /* footer 小字連結，取代原本大顆膠囊按鈕 */
+ const link=document.createElement('button');
+ link.type='button';link.className='also-cookie-link';
+ link.textContent='Cookie 設定';
+ link.onclick=show;
+ const footer=document.querySelector('footer');
+ if(footer)footer.append(link);
+ else{link.classList.add('also-cookie-link-light');document.body.append(link);}
+
+ let saved=null,dismissed=false;
+ try{saved=localStorage.getItem(key);dismissed=sessionStorage.getItem(key+'-dismissed')==='1';}catch{}
+ if(saved==='yes')start();
+ else if(saved==='no'){window['ga-disable-'+id]=true;}
+ else if(!dismissed)setTimeout(show,800);
 })();
