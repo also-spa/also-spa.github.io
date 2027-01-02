@@ -25,6 +25,7 @@
  window.alsoTrack=(name,params={})=>{if(enabled)ga('event',name,{...fields,...params,transport_type:'beacon'});};
  function entryOf(el){
   if(location.pathname.endsWith('feedback.html'))return 'feedback';
+  if(el.closest('.mobile-cta-bar'))return 'mobile_bar';
   if(el.closest('footer'))return 'footer';
   if(el.closest('header,nav'))return 'header';
   if(el.closest('.floating-booking,.booking-float,[class*="float"]')||/我的預約/.test(el.textContent||''))return 'floating';
@@ -42,11 +43,12 @@
   if(!a||a.getAttribute('aria-disabled')==='true')return;
   const u=new URL(a.href,location.href);
   if(u.origin!=='https://line.me'||!/^\/R\/oaMessage\/(%40|@)alsospa\/?$/i.test(u.pathname))return;
-  const booking=a.id==='booking-chat';
-  if(booking&&!u.search)return;
+  const booking=a.id==='booking-chat'||a.dataset.lineIntent==='booking';
+  if(a.id==="booking-chat"&&!u.search)return;
   const entry=entryOf(a);
-  ga('event','line_click',{...fields,entry,booking:booking?1:0,transport_type:'beacon'});
-  ga('event',booking?'line_booking_click':'line_contact_click',{...fields,entry,transport_type:'beacon'});
+  const landing_page=location.pathname==='/'?'/index.html':location.pathname;
+  ga('event','line_click',{...fields,landing_page,entry,booking:booking?1:0,transport_type:'beacon'});
+  ga('event',booking?'line_booking_click':'line_contact_click',{...fields,landing_page,entry,transport_type:'beacon'});
  });
 
  /* Cookie 同意：首次造訪底部自動彈出，之後由 footer 小字連結重開 */
